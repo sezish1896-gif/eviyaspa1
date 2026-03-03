@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVİYA SPA Batken — премиальный женский SPA</title>
+    <meta
+      name="description"
+      content="EVİYA SPA Batken — премиальный SPA для женщин в Баткене. Общий, каменный, антицеллюлитный массаж, SPA головы. Тарифы Стандарт, Комфорт, ВИП."
+    />
+    <style>
+      :root {
+        --bg-color: #f8f8ff;
+        --card-bg: #ffffff;
+        --text-main: #14151c;
+        --text-muted: #6b7180;
+        --border-subtle: #e3e4f0;
+        --accent-start: #f6a5c0;
+        --accent-end: #b28cff;
+        --accent-color: #d18acb;
+        --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+        --radius-lg: 32px;
+        --radius-md: 20px;
+        --radius-pill: 999px;
+        --shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.08);
+        --shadow-subtle: 0 10px 30px rgba(15, 23, 42, 0.06);
+        --transition-fast: 0.2s ease-out;
+        --transition-med: 0.35s ease-out;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "Segoe UI", sans-serif;
+        background: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        min-height: 100vh;
+        background-image: radial-gradient(circle at 0 0, #ffffff 0, transparent 50%),
+          radial-gradient(circle at 100% 100%, #ffffff 0, transparent 50%);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* NAV */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        background: rgba(248, 248, 255, 0.9);
+        border-bottom: 1px solid rgba(227, 228, 240, 0.7);
+        transition: box-shadow var(--transition-fast), background var(--transition-fast),
+          transform 0.25s ease-out;
+      }
+
+      .nav.scrolled {
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        background: rgba(248, 248, 255, 0.98);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 14px;
+        background-image: var(--accent-gradient);
+        box-shadow: 0 18px 35px rgba(193, 128, 203, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 650;
+        font-size: 18px;
+      }
+
+      .logo-text-main {
+        font-weight: 630;
+        letter-spacing: 0.08em;
+        font-size: 14px;
+        text-transform: uppercase;
+      }
+
+      .logo-text-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        position: relative;
+        color: var(--text-muted);
+        transition: color var(--transition-fast);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        border-radius: 999px;
+        background-image: var(--accent-gradient);
+        transition: width var(--transition-fast);
+      }
+
+      .nav-links a:hover {
+        color: var(--text-main);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-phone {
+        font-weight: 550;
+        font-size: 14px;
+      }
+
+      .nav-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(244, 244, 255, 0.95);
+        border: 1px solid rgba(228, 225, 255, 0.7);
+        color: var(--text-muted);
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        border-radius: var(--radius-pill);
+        border: none;
+        cursor: pointer;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 550;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+          background var(--transition-fast), color var(--transition-fast),
+          border-color var(--transition-fast);
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+        box-shadow: 0 20px 40px rgba(210, 139, 202, 0.55);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px) scale(1.01);
+        box-shadow: 0 26px 60px rgba(210, 139, 202, 0.75);
+      }
+
+      .btn-secondary {
+        background: rgba(248, 248, 255, 0.9);
+        border: 1px solid rgba(211, 211, 232, 0.9);
+        color: var(--text-main);
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(209, 138, 203, 0.9);
+        background: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-subtle);
+      }
+
+      .btn-sm {
+        padding: 8px 18px;
+        font-size: 13px;
+      }
+
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Mobile nav */
+      .nav-burger {
+        display: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 1px solid rgba(214, 215, 230, 0.9);
+        background: rgba(255, 255, 255, 0.9);
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .nav-burger span {
+        width: 16px;
+        height: 2px;
+        border-radius: 999px;
+        background: #111827;
+        position: relative;
+      }
+
+      .nav-burger span::before,
+      .nav-burger span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 16px;
+        height: 2px;
+        border-radius: inherit;
+        background: inherit;
+      }
+
+      .nav-burger span::before {
+        top: -5px;
+      }
+
+      .nav-burger span::after {
+        top: 5px;
+      }
+
+      .nav-menu-mobile {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        padding: 12px 20px 16px;
+        background: rgba(248, 248, 255, 0.98);
+        border-bottom: 1px solid rgba(227, 228, 240, 0.9);
+      }
+
+      .nav-menu-mobile.open {
+        display: flex;
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        border-radius: 100%;
+        background: radial-gradient(circle at 30% 30%, rgba(246, 165, 192, 0.55), transparent 60%);
+        opacity: 0.5;
+        filter: blur(12px);
+        z-index: -2;
+      }
+
+      .hero::before {
+        top: -160px;
+        right: -220px;
+      }
+
+      .hero::after {
+        bottom: -220px;
+        left: -260px;
+        background: radial-gradient(circle at 70% 70%, rgba(178, 140, 255, 0.5), transparent 62%);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 60px;
+        align-items: center;
+        padding: 60px 0 80px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px 5px 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(227, 228, 240, 0.8);
+        backdrop-filter: blur(12px);
+        margin-bottom: 18px;
+      }
+
+      .hero-badge-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background-image: var(--accent-gradient);
+        box-shadow: 0 0 0 0 rgba(209, 138, 203, 0.65);
+        animation: pulse 1.8s infinite;
+      }
+
+      .hero-badge-text {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .hero-title {
+        font-size: clamp(40px, 4.1vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 680;
+        margin-bottom: 18px;
+      }
+
+      .hero-title span {
+        background-image: var(--accent-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+        max-width: 480px;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+      }
+
+      .hero-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .hero-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #44485a;
+      }
+
+      .check-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(246, 165, 192, 0.18);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-color);
+        font-size: 12px;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .hero-avatars {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .avatar-stack {
+        display: flex;
+        align-items: center;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        background-image: var(--accent-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(210, 139, 202, 0.6);
+      }
+
+      .avatar + .avatar {
+        margin-left: -10px;
+      }
+
+      .hero-avatars-text {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .hero-avatars-text strong {
+        color: var(--text-main);
+      }
+
+      .hero-right {
+        position: relative;
+      }
+
+      .hero-photo-wrap {
+        position: relative;
+        padding: 4px;
+        border-radius: 38px;
+        background-image: var(--accent-gradient);
+        box-shadow: 0 28px 80px rgba(177, 132, 215, 0.7);
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: 10px;
+      }
+
+      .hero-photo-inner {
+        border-radius: 32px;
+        overflow: hidden;
+        background: #fdfdfd;
+        position: relative;
+      }
+
+      .hero-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.07), transparent 26%);
+        pointer-events: none;
+      }
+
+      .hero-blob {
+        position: absolute;
+        inset: -20%;
+        z-index: -1;
+        filter: blur(40px);
+        opacity: 0.5;
+        background: radial-gradient(circle at 10% 0%, rgba(246, 165, 192, 0.7), transparent 55%),
+          radial-gradient(circle at 90% 100%, rgba(178, 140, 255, 0.7), transparent 55%);
+      }
+
+      .hero-floating-card {
+        position: absolute;
+        left: -30px;
+        top: 18%;
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(228, 229, 244, 0.9);
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 180px;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .floating-label {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .floating-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .floating-number {
+        font-weight: 650;
+        font-size: 20px;
+      }
+
+      .stars {
+        display: flex;
+        gap: 2px;
+        color: #facc15;
+        font-size: 13px;
+      }
+
+      .floating-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .hero-floating-tag {
+        position: absolute;
+        right: -20px;
+        bottom: 12%;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(20, 21, 28, 0.9);
+        color: #f9fafb;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5);
+      }
+
+      .hero-floating-tag span {
+        padding: 3px 7px;
+        border-radius: 999px;
+        background-image: var(--accent-gradient);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      /* MARQUEE */
+      .marquee {
+        border-top: 1px solid rgba(227, 228, 240, 0.8);
+        border-bottom: 1px solid rgba(227, 228, 240, 0.8);
+        background: rgba(252, 252, 255, 0.96);
+        margin-bottom: 70px;
+      }
+
+      .marquee-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .marquee-fade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(252, 252, 255, 1) 0%,
+          rgba(252, 252, 255, 0) 10%,
+          rgba(252, 252, 255, 0) 90%,
+          rgba(252, 252, 255, 1) 100%
+        );
+      }
+
+      .marquee-track {
+        display: inline-flex;
+        gap: 40px;
+        white-space: nowrap;
+        animation: marquee 28s linear infinite;
+        color: #9ca3af;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .marquee-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: #d1d5db;
+      }
+
+      /* Sections generic */
+      section {
+        padding: 40px 0;
+        position: relative;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .section-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        color: var(--accent-color);
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
+
+      .section-description {
+        font-size: 14px;
+        color: var(--text-muted);
+        max-width: 340px;
+      }
+
+      /* FEATURES */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature-card {
+        background: var(--card-bg);
+        border-radius: 22px;
+        padding: 18px 16px 18px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(231, 232, 245, 0.95);
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--transition-med), box-shadow var(--transition-med),
+          border-color var(--transition-med);
+      }
+
+      .feature-card::after {
+        content: "";
+        position: absolute;
+        inset-inline: 18px;
+        bottom: -40px;
+        height: 60px;
+        border-radius: 60px;
+        background-image: var(--accent-gradient);
+        filter: blur(22px);
+        opacity: 0;
+        transition: opacity var(--transition-med), transform var(--transition-med);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 26px 60px rgba(15, 23, 42, 0.12);
+        border-color: rgba(210, 139, 202, 0.7);
+      }
+
+      .feature-card:hover::after {
+        opacity: 0.9;
+        transform: translateY(-8px);
+      }
+
+      .feature-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 18px;
+        background: radial-gradient(circle at 0% 0%, rgba(246, 165, 192, 0.9), transparent 70%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .feature-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--accent-color);
+      }
+
+      .feature-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .feature-text {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* STATS */
+      .stats {
+        margin-top: 20px;
+      }
+
+      .stats-inner {
+        border-radius: 26px;
+        padding: 22px 24px;
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        box-shadow: 0 30px 70px rgba(193, 128, 203, 0.7);
+      }
+
+      .stat-item {
+        text-align: left;
+      }
+
+      .stat-number {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin-bottom: 4px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      /* STEPS */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        position: relative;
+      }
+
+      .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: 7%;
+        right: 7%;
+        height: 2px;
+        border-radius: 999px;
+        border-top: 2px dashed rgba(209, 138, 203, 0.7);
+        z-index: -1;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 24px;
+        padding: 20px 18px 18px;
+        border: 1px solid rgba(231, 232, 245, 0.9);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+      }
+
+      .step-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .step-number {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: rgba(246, 165, 192, 0.16);
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .step-title {
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .step-text {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* TESTIMONIALS */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .testimonial-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 18px 18px 18px;
+        border: 1px solid rgba(231, 232, 245, 0.9);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonial-quote {
+        font-size: 28px;
+        line-height: 1;
+        background-image: var(--accent-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 6px;
+      }
+
+      .testimonial-text {
+        font-size: 13px;
+        color: var(--text-main);
+        margin-bottom: 16px;
+      }
+
+      .testimonial-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .testimonial-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .testimonial-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background-image: var(--accent-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .testimonial-name {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .testimonial-meta {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .testimonial-stars {
+        font-size: 13px;
+        color: #facc15;
+      }
+
+      /* PRICING */
+      .pricing-toggle {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(250, 250, 255, 0.9);
+        border: 1px solid rgba(229, 231, 243, 0.9);
+        gap: 4px;
+      }
+
+      .toggle-option {
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        cursor: pointer;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .toggle-option.active {
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+      }
+
+      .toggle-badge {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .pricing-grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .pricing-card {
+        background: #ffffff;
+        border-radius: 26px;
+        padding: 20px 18px 18px;
+        border: 1px solid rgba(231, 232, 245, 0.9);
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card.popular {
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+        box-shadow: 0 32px 80px rgba(177, 132, 215, 0.85);
+        transform: translateY(-6px);
+      }
+
+      .popular-badge {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(20, 21, 28, 0.9);
+        color: #f9fafb;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .pricing-name {
+        font-weight: 650;
+        font-size: 15px;
+      }
+
+      .pricing-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .pricing-card.popular .pricing-sub {
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .pricing-price {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .pricing-price span {
+        font-size: 13px;
+        font-weight: 500;
+        margin-left: 4px;
+        opacity: 0.8;
+      }
+
+      .pricing-list {
+        list-style: none;
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      .pricing-list li {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .pricing-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        margin-top: 6px;
+        background: rgba(209, 138, 203, 0.6);
+      }
+
+      .pricing-card.popular .pricing-dot {
+        background: rgba(255, 255, 255, 0.85);
+      }
+
+      .pricing-footer {
+        margin-top: 8px;
+      }
+
+      .pricing-note {
+        font-size: 11px;
+        opacity: 0.8;
+        margin-top: 6px;
+      }
+
+      /* FAQ */
+      .faq-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .faq-item {
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px solid rgba(231, 232, 245, 0.95);
+        overflow: hidden;
+      }
+
+      .faq-header {
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .faq-question {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .faq-toggle {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(210, 213, 230, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: transform var(--transition-med), background var(--transition-med),
+          border-color var(--transition-med), color var(--transition-med);
+      }
+
+      .faq-item.open .faq-toggle {
+        transform: rotate(90deg);
+        background-image: var(--accent-gradient);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .faq-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease, opacity 0.32s ease, padding 0.32s ease;
+        opacity: 0;
+        padding: 0 14px;
+      }
+
+      .faq-item.open .faq-body {
+        opacity: 1;
+        padding: 0 14px 12px;
+      }
+
+      .faq-text {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* CTA FINAL */
+      .cta {
+        margin-top: 40px;
+      }
+
+      .cta-inner {
+        border-radius: 28px;
+        padding: 26px 22px;
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+        box-shadow: 0 28px 80px rgba(193, 128, 203, 0.88);
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 30px;
+        align-items: center;
+      }
+
+      .cta-title {
+        font-size: 22px;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+
+      .cta-text {
+        font-size: 13px;
+        opacity: 0.92;
+      }
+
+      .cta-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .input-wrap {
+        position: relative;
+        flex: 1 1 190px;
+        min-width: 0;
+      }
+
+      .input {
+        width: 100%;
+        border-radius: 999px;
+        border: none;
+        padding: 10px 14px 10px 38px;
+        font-size: 13px;
+        outline: none;
+        background: rgba(255, 255, 255, 0.16);
+        color: #f9fafb;
+      }
+
+      .input::placeholder {
+        color: rgba(248, 250, 252, 0.7);
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        opacity: 0.85;
+      }
+
+      .cta-hint {
+        font-size: 11px;
+        opacity: 0.85;
+        text-align: right;
+        margin-top: 2px;
+      }
+
+      /* FOOTER */
+      .footer {
+        margin-top: 50px;
+        padding: 26px 0 30px;
+        background: #f1f2f7;
+        border-top: 1px solid rgba(221, 223, 236, 0.9);
+      }
+
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+        gap: 26px;
+        font-size: 13px;
+      }
+
+      .footer-logo-text {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #6b7280;
+        max-width: 260px;
+      }
+
+      .footer-column-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 4px;
+        color: #6b7280;
+      }
+
+      .footer-links a:hover {
+        color: #111827;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .social-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: background var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .social-icon:hover {
+        background-image: var(--accent-gradient);
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .footer-bottom {
+        max-width: 1120px;
+        margin: 16px auto 0;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #9ca3af;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+
+        .hero-right {
+          order: -1;
+        }
+
+        .hero-photo-wrap {
+          margin: 0 auto;
+        }
+
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .features-grid,
+        .steps-grid,
+        .testimonials-grid,
+        .pricing-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .stats-inner {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cta-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-form {
+          justify-content: flex-start;
+        }
+
+        .footer-inner {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-inner {
+          padding-inline: 16px;
+        }
+
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+
+        .nav-burger {
+          display: inline-flex;
+        }
+
+        .hero {
+          padding-top: 8px;
+        }
+
+        .hero-floating-card {
+          left: 12px;
+        }
+
+        .hero-floating-tag {
+          right: 8px;
+        }
+
+        .features-grid,
+        .steps-grid,
+        .testimonials-grid,
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-title {
+          font-size: 32px;
+        }
+
+        .hero-avatars {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .stats-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Animations */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(209, 138, 203, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(209, 138, 203, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(209, 138, 203, 0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav" id="top">
+        <div class="nav-inner">
+          <a href="#top" class="logo">
+            <div class="logo-mark">E</div>
+            <div class="logo-text">
+              <div class="logo-text-main">EVİYA SPA</div>
+              <div class="logo-text-sub">женский SPA • Баткен</div>
+            </div>
+          </a>
+          <nav class="nav-links" aria-label="Основная навигация">
+            <a href="#benefits">Преимущества</a>
+            <a href="#how-it-works">Как это работает</a>
+            <a href="#pricing">Тарифы</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <div class="nav-cta">
+            <div class="nav-badge">Только для женщин</div>
+            <a class="nav-phone" href="tel:+996770317081">0770 31 70 81</a>
+            <a
+              class="btn-primary btn-sm"
+              href="https://wa.me/message/GVIIRWIWIDFGB1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+          <button class="nav-burger" aria-label="Меню" type="button">
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-menu-mobile" aria-label="Мобильное меню">
+          <a href="#benefits">Преимущества</a>
+          <a href="#how-it-works">Как это работает</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#faq">FAQ</a>
+          <a href="tel:+996770317081">Позвонить: 0770 31 70 81</a>
+          <a
+            href="https://wa.me/message/GVIIRWIWIDFGB1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Написать в WhatsApp
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-left reveal">
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span class="hero-badge-text">Spa-пространство только для женщин</span>
+              </div>
+              <h1 class="hero-title">
+                Глубокое <span>расслабление</span> и уверенность в&nbsp;своей красоте
+              </h1>
+              <p class="hero-subtitle">
+                EVİYA SPA — камерное женское SPA в Баткене. Тонкий аромат, тёплый свет и
+                заботливые руки мастеров, которые снимают усталость города за один сеанс.
+              </p>
+              <ul class="hero-list">
+                <li>
+                  <span class="check-icon">✓</span>
+                  Индивидуальный подход к каждой гостье
+                </li>
+                <li>
+                  <span class="check-icon">✓</span>
+                  Натуральные масла и косметика премиум-класса
+                </li>
+                <li>
+                  <span class="check-icon">✓</span>
+                  Уютная атмосфера без суеты и лишних людей
+                </li>
+              </ul>
+              <div class="hero-actions">
+                <a
+                  href="https://wa.me/message/GVIIRWIWIDFGB1"
+                  class="btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Записаться в WhatsApp
+                  <span class="btn-icon">↗</span>
+                </a>
+                <a href="#pricing" class="btn-secondary"> Смотреть тарифы </a>
+              </div>
+              <div class="hero-avatars">
+                <div class="avatar-stack">
+                  <div class="avatar">AN</div>
+                  <div class="avatar">ZM</div>
+                  <div class="avatar">KG</div>
+                </div>
+                <div class="hero-avatars-text">
+                  <strong>1200+ довольных клиенток</strong> за последний год
+                </div>
+              </div>
+            </div>
+            <div class="hero-right reveal">
+              <div class="hero-photo-wrap">
+                <div class="hero-blob"></div>
+                <div class="hero-photo-inner">
+                  <img
+                    class="hero-photo-img"
+                    src="https://images.pexels.com/photos/3738342/pexels-photo-3738342.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Расслабляющий женский SPA массаж в EVİYA SPA Batken"
+                  />
+                  <div class="hero-photo-overlay"></div>
+                </div>
+                <div class="hero-floating-card">
+                  <div class="floating-label">Оценка гостьей за сервис</div>
+                  <div class="floating-main">
+                    <div class="floating-number">4.9</div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                  <div class="floating-sub">на основе 1200+ посещений</div>
+                </div>
+                <div class="hero-floating-tag">
+                  <span>Batken</span>
+                  Ул. Тургунбай Садыков 16
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <section class="marquee" aria-label="Партнёры и бренды">
+          <div class="marquee-inner">
+            <div class="marquee-track">
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Premium Spa Rituals</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Organic Body Care</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Aromatherapy Lounge</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Slow Beauty Concept</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Mind &amp; Body Harmony</span>
+              </div>
+              <!-- Duplicate for seamless loop -->
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Premium Spa Rituals</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Organic Body Care</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Aromatherapy Lounge</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Slow Beauty Concept</span>
+              </div>
+              <div class="marquee-item">
+                <span class="marquee-dot"></span>
+                <span>Mind &amp; Body Harmony</span>
+              </div>
+            </div>
+            <div class="marquee-fade"></div>
+          </div>
+        </section>
+
+        <!-- BENEFITS -->
+        <section id="benefits">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <div class="section-eyebrow">Почему женщины выбирают EVİYA SPA</div>
+                <h2 class="section-title">Премиальный уход, который чувствуется с порога</h2>
+              </div>
+              <p class="section-description">
+                Наша задача — не просто сделать массаж, а вернуть телу лёгкость, коже
+                гладкость, а голове — тишину. Каждая деталь в пространстве продумана для
+                вашего полного расслабления.
+              </p>
+            </div>
+            <div class="features-grid">
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🕯</div>
+                </div>
+                <h3 class="feature-title">Атмосфера бутикового SPA</h3>
+                <p class="feature-text">
+                  Мягкий тёплый свет, ароматы эфирных масел и приглушённая музыка — чтобы
+                  вы чувствовали себя в частных апартаментах, а не в массовом салоне.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">💆‍♀️</div>
+                </div>
+                <h3 class="feature-title">Премиальные массажные ритуалы</h3>
+                <p class="feature-text">
+                  Общий, каменный и антицеллюлитный массажи построены как полноценные
+                  ритуалы: прогрев, работа с мышцами, завершающий уход и мягкое пробуждение.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🌸</div>
+                </div>
+                <h3 class="feature-title">SPA головы и волос</h3>
+                <p class="feature-text">
+                  Снятие напряжения в шее и затылке, массаж кожи головы, питательные масла
+                  для волос — идеальный ритуал после рабочего дня и стрессов.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🕊</div>
+                </div>
+                <h3 class="feature-title">100% женское пространство</h3>
+                <p class="feature-text">
+                  Спа создано только для женщин: безопасная, камерная атмосфера без
+                  посторонних взглядов, в которой легко расслабиться и быть собой.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">📍</div>
+                </div>
+                <h3 class="feature-title">Удобное расположение</h3>
+                <p class="feature-text">
+                  Мы находимся в центре: город Баткен, улица Тургунбай Садыков 16. Легко
+                  добраться из любой точки города.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🤍</div>
+                </div>
+                <h3 class="feature-title">Забота до и после процедуры</h3>
+                <p class="feature-text">
+                  Тёплый чай, вода, рекомендации по домашнему уходу, напоминания о записи —
+                  вы получаете внимательное сопровождение на каждом шаге.
+                </p>
+              </article>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats reveal">
+              <div class="stats-inner">
+                <div class="stat-item">
+                  <div class="stat-number" data-counter data-target="1200">0</div>
+                  <div class="stat-label">довольных клиенток</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number" data-counter data-target="4.9">0</div>
+                  <div class="stat-label">средняя оценка сервиса</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number" data-counter data-target="5">0</div>
+                  <div class="stat-label">лет заботы о вашей красоте</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number" data-counter data-target="3">0</div>
+                  <div class="stat-label">формата тарифов для любого запроса</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <div class="section-eyebrow">Как проходит ваш визит</div>
+                <h2 class="section-title">Простой путь от усталости к лёгкости тела</h2>
+              </div>
+              <p class="section-description">
+                Мы берём на себя всё: от записи и подбора ритуала до расслабляющего чая
+                после SPA. Вам нужно только выбрать удобное время.
+              </p>
+            </div>
+            <div class="steps-grid">
+              <article class="step-card reveal">
+                <div class="step-header">
+                  <div class="step-number">1</div>
+                  <div class="step-title">Выбираете тариф и время</div>
+                </div>
+                <p class="step-text">
+                  Напишите нам в WhatsApp или позвоните по номеру
+                  <a href="tel:+996770317081">0770 31 70 81</a>, расскажите о своём запросе
+                  — расслабиться, снять отёки, поработать с целлюлитом или стрессом.
+                </p>
+              </article>
+              <article class="step-card reveal">
+                <div class="step-header">
+                  <div class="step-number">2</div>
+                  <div class="step-title">Погружаетесь в SPA-ритуал</div>
+                </div>
+                <p class="step-text">
+                  Мастер мягко подготавливает тело, выбирает масла и технику под вас:
+                  общий массаж, каменный, антицеллюлитный или SPA головы — вы только
+                  дышите и расслабляетесь.
+                </p>
+              </article>
+              <article class="step-card reveal">
+                <div class="step-header">
+                  <div class="step-number">3</div>
+                  <div class="step-title">Уходите обновлённой и лёгкой</div>
+                </div>
+                <p class="step-text">
+                  После процедуры вы можете спокойно прийти в себя за чашкой тёплого чая.
+                  Мы даём рекомендации по уходу и помогаем выбрать дату следующего визита.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <div class="section-eyebrow">Отзывы гостьей</div>
+                <h2 class="section-title">Живые истории расслабления и заботы</h2>
+              </div>
+              <p class="section-description">
+                Большинство женщин возвращаются в EVİYA SPA снова и приводят подруг. Ниже
+                несколько отзывов, которые лучше любых слов описывают атмосферу пространства.
+              </p>
+            </div>
+            <div class="testimonials-grid">
+              <article class="testimonial-card reveal">
+                <div class="testimonial-quote">“</div>
+                <p class="testimonial-text">
+                  После общего массажа впервые за долгое время уснула без тяжести в теле.
+                  Очень бережное отношение, никуда не торопят, всё мягко и аккуратно. Чувствуется,
+                  что мастеру действительно важно моё состояние.
+                </p>
+                <div class="testimonial-footer">
+                  <div class="testimonial-user">
+                    <div class="testimonial-avatar">АЖ</div>
+                    <div>
+                      <div class="testimonial-name">Айжан</div>
+                      <div class="testimonial-meta">Общий массаж • Тариф «Комфорт»</div>
+                    </div>
+                  </div>
+                  <div class="testimonial-stars">★★★★★</div>
+                </div>
+              </article>
+              <article class="testimonial-card reveal">
+                <div class="testimonial-quote">“</div>
+                <p class="testimonial-text">
+                  Ходила на антицеллюлитный массаж курсом. Уже после нескольких сеансов кожа
+                  стала заметно ровнее, ушла отёчность. Атмосфера очень спокойная, нет ощущения
+                  «конвейера». Для Баткена это прям уровень.
+                </p>
+                <div class="testimonial-footer">
+                  <div class="testimonial-user">
+                    <div class="testimonial-avatar">МК</div>
+                    <div>
+                      <div class="testimonial-name">Мээрим</div>
+                      <div class="testimonial-meta">Антицеллюлитный курс • ВИП тариф</div>
+                    </div>
+                  </div>
+                  <div class="testimonial-stars">★★★★★</div>
+                </div>
+              </article>
+              <article class="testimonial-card reveal">
+                <div class="testimonial-quote">“</div>
+                <p class="testimonial-text">
+                  SPA головы — это какая‑то магия. Пришла после тяжёлой недели, голова гудела,
+                  шея ныла. Вышла с ощущением, будто сняли каску с головы. Плюс приятный чай и
+                  уютная атмосфера как дома.
+                </p>
+                <div class="testimonial-footer">
+                  <div class="testimonial-user">
+                    <div class="testimonial-avatar">НС</div>
+                    <div>
+                      <div class="testimonial-name">Нуриза</div>
+                      <div class="testimonial-meta">SPA головы • Тариф «Стандарт»</div>
+                    </div>
+                  </div>
+                  <div class="testimonial-stars">★★★★★</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <div class="section-eyebrow">Тарифы и услуги</div>
+                <h2 class="section-title">Прозрачные цены без скрытых доплат</h2>
+              </div>
+              <div>
+                <p class="section-description" style="margin-bottom: 10px">
+                  Выберите формат, который подходит именно вам. Все цены указаны за одно
+                  посещение. Для курсов мы подбираем индивидуальные условия.
+                </p>
+                <div class="pricing-toggle" aria-label="Переключатель периода оплаты">
+                  <button class="toggle-option active" data-period="month" type="button">
+                    За сеанс
+                  </button>
+                  <button class="toggle-option" data-period="year" type="button">
+                    Курс&nbsp;/ месяц
+                    <span class="toggle-badge">экономия до 15%</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="pricing-grid">
+              <article class="pricing-card reveal" data-base="1000">
+                <h3 class="pricing-name">Стандарт</h3>
+                <p class="pricing-sub">
+                  Базовый уход для тех, кто хочет мягко познакомиться с пространством и
+                  разгрузить тело после рабочих дней.
+                </p>
+                <div class="pricing-price">
+                  <span class="pricing-amount">1000</span> <span>сом за сеанс</span>
+                </div>
+                <ul class="pricing-list">
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Общий расслабляющий массаж — 60 минут</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Тёплое масло для тела и мягкие ткани</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Ароматерапия и спокойная музыка</span>
+                  </li>
+                </ul>
+                <div class="pricing-footer">
+                  <a
+                    href="https://wa.me/message/GVIIRWIWIDFGB1"
+                    class="btn-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Записаться на Стандарт
+                  </a>
+                  <p class="pricing-note">
+                    Идеально, если вы приходите на массаж 1–2 раза в месяц.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pricing-card popular reveal" data-base="1500">
+                <div class="popular-badge">Популярный</div>
+                <h3 class="pricing-name">Комфорт</h3>
+                <p class="pricing-sub">
+                  Баланс расслабления и заботы о фигуре. Выбор гостьей, которые ценят
+                  комплексный уход и заметный результат.
+                </p>
+                <div class="pricing-price">
+                  <span class="pricing-amount">1500</span> <span>сом за сеанс</span>
+                </div>
+                <ul class="pricing-list">
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Общий массаж тела — 70 минут</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>SPA головы или каменный массаж по выбору</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Рекомендации по домашнему уходу и режиму</span>
+                  </li>
+                </ul>
+                <div class="pricing-footer">
+                  <a
+                    href="https://wa.me/message/GVIIRWIWIDFGB1"
+                    class="btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Выбрать тариф «Комфорт»
+                  </a>
+                  <p class="pricing-note">
+                    Подходит для регулярного посещения 1 раз в неделю или курсом.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pricing-card reveal" data-base="2500">
+                <h3 class="pricing-name">ВИП</h3>
+                <p class="pricing-sub">
+                  Максимум внимания и уединения. Для тех, кто хочет глубокого перезапуска
+                  тела и эмоций за один визит.
+                </p>
+                <div class="pricing-price">
+                  <span class="pricing-amount">2500</span> <span>сом за сеанс</span>
+                </div>
+                <ul class="pricing-list">
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Общий и антицеллюлитный массаж — 90 минут</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>SPA головы и работа с шейно‑воротниковой зоной</span>
+                  </li>
+                  <li>
+                    <span class="pricing-dot"></span>
+                    <span>Персональный подбор масел и ритуалов под ваш запрос</span>
+                  </li>
+                </ul>
+                <div class="pricing-footer">
+                  <a
+                    href="https://wa.me/message/GVIIRWIWIDFGB1"
+                    class="btn-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Забронировать ВИП визит
+                  </a>
+                  <p class="pricing-note">
+                    Часто выбирают как подарок себе или близкому человеку.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Доп. прайс лист -->
+            <div class="section-header reveal" style="margin-top: 40px; margin-bottom: 18px">
+              <div>
+                <div class="section-eyebrow">Прайс по услугам</div>
+                <h2 class="section-title">Выберите именно тот ритуал, который нужен телу</h2>
+              </div>
+              <p class="section-description">
+                Если вы любите менять программы, можно комбинировать услуги между собой. Мы
+                подскажем оптимальный формат на консультации перед процедурой.
+              </p>
+            </div>
+            <div class="features-grid">
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">💆</div>
+                </div>
+                <h3 class="feature-title">Общий массаж — 1000 сом</h3>
+                <p class="feature-text">
+                  Мягкий расслабляющий массаж всего тела, который снимает зажимы, улучшает
+                  кровообращение и возвращает ощущение лёгкости.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🧖‍♀️</div>
+                </div>
+                <h3 class="feature-title">SPA головы — 800 сом</h3>
+                <p class="feature-text">
+                  Комплексный уход для головы и волос: массаж кожи, работа с шеей и зоной
+                  плеч, ароматические масла.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">🔥</div>
+                </div>
+                <h3 class="feature-title">Каменный массаж — 500 сом</h3>
+                <p class="feature-text">
+                  Прогрев тёплыми вулканическими камнями расслабляет мышцы и глубоко
+                  успокаивает нервную систему.
+                </p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-icon-wrap">
+                  <div class="feature-icon">✨</div>
+                </div>
+                <h3 class="feature-title">Антицеллюлитный массаж — 300 сом</h3>
+                <p class="feature-text">
+                  Работа с проблемными зонами для улучшения рельефа кожи, уменьшения
+                  отёков и ощущения тяжести.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <div class="section-eyebrow">Частые вопросы</div>
+                <h2 class="section-title">Всё, что вы хотели спросить перед визитом</h2>
+              </div>
+              <p class="section-description">
+                Если у вас останутся индивидуальные вопросы — просто напишите нам в WhatsApp
+                или позвоните, мы с радостью подскажем.
+              </p>
+            </div>
+            <div class="faq-list">
+              <article class="faq-item reveal">
+                <header class="faq-header">
+                  <h3 class="faq-question">Нужно ли заранее записываться или можно прийти сразу?</h3>
+                  <div class="faq-toggle">➜</div>
+                </header>
+                <div class="faq-body">
+                  <p class="faq-text">
+                    Мы работаем по предварительной записи, чтобы уделять максимум внимания
+                    каждой гостье и не создавать очередей. Напишите нам в WhatsApp по ссылке
+                    или позвоните по номеру 0770 31 70 81 — подберём удобное время уже на
+                    ближайшие дни.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item reveal">
+                <header class="faq-header">
+                  <h3 class="faq-question">Сколько длится один сеанс и что взять с собой?</h3>
+                  <div class="faq-toggle">➜</div>
+                </header>
+                <div class="faq-body">
+                  <p class="faq-text">
+                    В среднем ритуал длится от 60 до 90 минут в зависимости от выбранного
+                    тарифа и программы. Ничего специально брать не нужно: всё необходимое
+                    (полотенца, одноразовое бельё, косметика) мы предоставляем на месте.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item reveal">
+                <header class="faq-header">
+                  <h3 class="faq-question">Можно ли сделать несколько процедур за один визит?</h3>
+                  <div class="faq-toggle">➜</div>
+                </header>
+                <div class="faq-body">
+                  <p class="faq-text">
+                    Да, вы можете сочетать, например, общий массаж, SPA головы и каменный
+                    массаж в рамках одного приёма. Мы подскажем, какие комбинации будут
+                    комфортны именно для вашего самочувствия и состояния кожи.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item reveal">
+                <header class="faq-header">
+                  <h3 class="faq-question">Работаете ли вы с беременными девушками?</h3>
+                  <div class="faq-toggle">➜</div>
+                </header>
+                <div class="faq-body">
+                  <p class="faq-text">
+                    Для беременных мы подбираем максимально щадящие и безопасные техники с
+                    учётом срока и самочувствия. Перед визитом обязательно сообщите нам о
+                    беременности и проконсультируйтесь со своим врачом.
+                  </p>
+                </div>
+              </article>
+
+              <article class="faq-item reveal">
+                <header class="faq-header">
+                  <h3 class="faq-question">Где вы находитесь и как до вас добраться?</h3>
+                  <div class="faq-toggle">➜</div>
+                </header>
+                <div class="faq-body">
+                  <p class="faq-text">
+                    EVİYA SPA находится в городе Баткен по адресу: улица Тургунбай Садыков
+                    16. Мы отправим вам точную локацию в WhatsApp, а при необходимости —
+                    подробно объясним маршрут.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- CTA FINAL -->
+            <div class="cta reveal">
+              <div class="cta-inner">
+                <div>
+                  <h2 class="cta-title">Сделайте паузу ради себя уже на этой неделе</h2>
+                  <p class="cta-text">
+                    Оставьте email, чтобы первым получать закрытые предложения на курсы
+                    массажа, сезонные SPA‑программы и специальные цены для постоянных гостьей.
+                  </p>
+                </div>
+                <form
+                  class="cta-form"
+                  onsubmit="event.preventDefault(); alert('Спасибо! Мы обязательно свяжемся с вами и отправим подборку самых мягких SPA‑ритуалов.');"
+                >
+                  <div class="input-wrap">
+                    <span class="input-icon">@</span>
+                    <input
+                      type="email"
+                      class="input"
+                      placeholder="Ваш лучший email"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn-primary">
+                    Получать SPA‑предложения
+                  </button>
+                  <div class="cta-hint">
+                    Никакого спама — только бережные напоминания и полезные материалы.
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="footer-inner">
+          <div>
+            <div class="logo">
+              <div class="logo-mark">E</div>
+              <div class="logo-text">
+                <div class="logo-text-main">EVİYA SPA</div>
+                <div class="logo-text-sub">женский SPA • Баткен</div>
+              </div>
+            </div>
+            <p class="footer-logo-text">
+              Премиальное пространство для женского отдыха и восстановления. Мы создаём
+              ритуалы, после которых тело становится легче, а мысли — тише.
+            </p>
+            <div class="footer-socials">
+              <a
+                href="https://instagram.com/eviya_spa.batken"
+                class="social-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram EVİYA SPA Batken"
+              >
+                ⓘ
+              </a>
+              <a
+                href="https://wa.me/message/GVIIRWIWIDFGB1"
+                class="social-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp EVİYA SPA Batken"
+              >
+                ☰
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-column-title">Навигация</div>
+            <div class="footer-links">
+              <a href="#benefits">Преимущества</a>
+              <a href="#how-it-works">Как это работает</a>
+              <a href="#pricing">Тарифы и прайс</a>
+              <a href="#faq">Вопросы и ответы</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-column-title">Контакты</div>
+            <div class="footer-links">
+              <span>Город Баткен</span>
+              <span>Улица Тургунбай Садыков 16</span>
+              <a href="tel:+996770317081">Телефон: 0770 31 70 81</a>
+              <a
+                href="https://wa.me/message/GVIIRWIWIDFGB1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-column-title">Режим работы</div>
+            <div class="footer-links">
+              <span>Ежедневно: 10:00 — 21:00</span>
+              <span>По предварительной записи</span>
+              <span>Только для женщин</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> EVİYA SPA Batken. Все права защищены.</span>
+          <span>Общий, каменный, антицеллюлитный массаж, SPA головы.</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Sticky nav shadow
+      const nav = document.querySelector(".nav");
+      let lastScrollY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const currentY = window.scrollY;
+        if (currentY > 40) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+        lastScrollY = currentY;
+      });
+
+      // Mobile menu
+      const burger = document.querySelector(".nav-burger");
+      const mobileMenu = document.querySelector(".nav-menu-mobile");
+      if (burger && mobileMenu) {
+        burger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+        mobileMenu.addEventListener("click", (e) => {
+          if (e.target.tagName === "A") {
+            mobileMenu.classList.remove("open");
+          }
+        });
+      }
+
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const targetId = link.getAttribute("href");
+          if (targetId && targetId !== "#") {
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              window.scrollTo({
+                top: target.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          }
+        });
+      });
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // Counters
+      const counterEls = document.querySelectorAll("[data-counter]");
+      const countersObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseFloat(el.dataset.target || "0");
+            const isFloat = !Number.isInteger(target);
+            let start = 0;
+            const duration = 1200;
+            const startTime = performance.now();
+
+            const step = (now) => {
+              const progress = Math.min((now - startTime) / duration, 1);
+              const value = start + (target - start) * progress;
+              el.textContent = isFloat ? value.toFixed(1) : Math.round(value).toString();
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              }
+            };
+            requestAnimationFrame(step);
+            countersObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counterEls.forEach((el) => countersObserver.observe(el));
+
+      // FAQ accordion
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const header = item.querySelector(".faq-header");
+        const body = item.querySelector(".faq-body");
+        header.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item.open").forEach((openItem) => {
+            if (openItem !== item) {
+              openItem.classList.remove("open");
+              const openBody = openItem.querySelector(".faq-body");
+              if (openBody) {
+                openBody.style.maxHeight = "0px";
+              }
+            }
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            if (body) {
+              body.style.maxHeight = body.scrollHeight + "px";
+            }
+          } else {
+            item.classList.remove("open");
+            if (body) {
+              body.style.maxHeight = "0px";
+            }
+          }
+        });
+      });
+
+      // Pricing toggle
+      const toggleButtons = document.querySelectorAll(".toggle-option");
+      const pricingCards = document.querySelectorAll(".pricing-card");
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const period = btn.dataset.period;
+          toggleButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          pricingCards.forEach((card) => {
+            const base = parseFloat(card.dataset.base || "0");
+            const amountEl = card.querySelector(".pricing-amount");
+            const spanLabel = card.querySelector(".pricing-price span:last-child");
+            if (!amountEl || !spanLabel) return;
+            if (period === "year") {
+              const coursePrice = Math.round(base * 4 * 0.85); // условный курс из 4 посещений со скидкой
+              amountEl.textContent = coursePrice.toString();
+              spanLabel.textContent = "сом / курс";
+            } else {
+              amountEl.textContent = base.toString();
+              spanLabel.textContent = "сом за сеанс";
+            }
+          });
+        });
+      });
+
+      // Footer year
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
+</html>
+
